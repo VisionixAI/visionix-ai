@@ -4,6 +4,17 @@ Landing page and docs for Visionix, a college project that splits a camera frame
 
 Live site: [visionix.sreecharandesu.in](https://visionix.sreecharandesu.in)
 
+## Deployment
+
+Production is served by the Vercel project `visionix-ai` in `sreecharan-desus-projects`.
+
+| URL | Role |
+| --- | --- |
+| [https://visionix.sreecharandesu.in](https://visionix.sreecharandesu.in) | Production custom domain. Returns HTTP 200. |
+| [https://visionix-ai.vercel.app](https://visionix-ai.vercel.app) | Vercel production alias. Redirects to the custom domain. |
+
+No database is required. This branch has no Vercel preview deployment.
+
 ## Run
 
 ```bash
