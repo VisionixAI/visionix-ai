@@ -12,8 +12,9 @@ Production is served by the Vercel project `visionix-ai` in `sreecharan-desus-pr
 | --- | --- |
 | [https://visionix.sreecharandesu.in](https://visionix.sreecharandesu.in) | Production custom domain. Returns HTTP 200. |
 | [https://visionix-ai.vercel.app](https://visionix-ai.vercel.app) | Vercel production alias. Redirects to the custom domain. |
+| [https://visionix-nmo5eyy6q-sreecharan-desus-projects.vercel.app](https://visionix-nmo5eyy6q-sreecharan-desus-projects.vercel.app) | Preview of `cursor/vercel-ready-landing-aa68`. Serves this landing app. Unsigned visits require Vercel Authentication. |
 
-No database is required. This branch has no Vercel preview deployment.
+No database is required. The custom domain is public. The preview URL requires Vercel Authentication.
 
 ## Run
 
