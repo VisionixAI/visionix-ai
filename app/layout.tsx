@@ -1,46 +1,48 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
-import { Geist, Geist_Mono, Jura } from "next/font/google";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
-const jura = Jura({
-  variable: "--font-jura",
-  subsets: ["latin"],
-  weight: ["300", "400", "700"],
-});
 
-export const metadata = {
-  title: "VisionixAI • Zone-Based CV Automation",
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Visionix — Zone occupancy from a camera",
+    template: "%s · Visionix",
+  },
   description:
-    "VisionixAI is a computer vision automation platform that uses CCTV-based zone detection to trigger smart actions. Fast, developer-friendly CLI + models.",
-  keywords: [
-    "VisionixAI",
-    "Computer Vision",
-    "Zone Automation",
-    "Smart Lighting",
-    "YOLO",
-    "MediaPipe",
-    "CLI",
-    "AI Vision",
-  ],
+    "Visionix splits a camera frame into a grid of zones and marks each zone occupied or empty. College project. The prototype stops at the occupancy signal.",
+  applicationName: SITE_NAME,
+  authors: [{ name: "SreeCharan Desu", url: "https://sreecharandesu.in" }],
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "VisionixAI – Zone-Based Smart Automation",
+    title: "Visionix — Zone occupancy from a camera",
     description:
-      "Automate with CCTV-based zone detection. VisionixAI provides CLI tools and AI models for intelligent space control.",
-    url: "https://github.com/VisionixAI",
-    siteName: "VisionixAI",
+      "A camera frame, split into zones. Each zone is marked occupied or empty from pose landmarks.",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     images: [
       {
         url: "/visionixai.webp",
         width: 1200,
         height: 630,
-        alt: "VisionixAI logo",
+        alt: "Visionix zone grid over a camera frame",
       },
     ],
     locale: "en_US",
@@ -48,9 +50,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "VisionixAI",
+    title: "Visionix — Zone occupancy from a camera",
     description:
-      "Zone-based computer vision platform with developer CLI and custom-trained models for smart automation.",
+      "A camera frame, split into zones. Each zone is marked occupied or empty from pose landmarks.",
     images: ["/visionixai.webp"],
   },
 };
@@ -62,54 +64,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <head>
-        {/* Favicons */}
-        <link
-          rel="apple-touch-icon"
-          sizes="180x180"
-          href="/apple-touch-icon.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="32x32"
-          href="/favicon-32x32.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
-          href="/favicon-16x16.png"
-        />
-        <link rel="shortcut icon" href="/favicon.ico" />
-        <meta name="theme-color" content="#000000" />
-
-        {/* Preload */}
-        <link rel="preload" as="image" href="/visionixai.webp" />
-
-        {/* Structured Data */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "VisionixAI",
-              url: "https://github.com/VisionixAI",
-              logo: "https://github.com/VisionixAI/visionixai.webp",
-              description:
-                "Zone-based computer vision automation with YOLO, MediaPipe, and developer tools for smart control systems.",
-              sameAs: [
-                "https://github.com/VisionixAI",
-                "https://twitter.com/VisionixAI",
-              ],
-            }),
-          }}
-        />
-      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${jura.variable} antialiased bg-white text-black`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:px-3 focus:py-2 focus:text-black"
+        >
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

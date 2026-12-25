@@ -1,37 +1,48 @@
+import Link from "next/link";
+import {
+  AUTHOR_NAME,
+  AUTHOR_URL,
+  PRODUCT_REPO,
+  SITE_NAME,
+  SITE_REPO,
+} from "@/lib/site";
+
 export default function Footer() {
   return (
-    <footer className="border-t border-white/20 bg-black/50 backdrop-blur-md py-4">
-      <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-2">
-        {/* Left: Crafted line */}
-        <div className="flex flex-wrap items-center text-white/70 text-sm space-x-1">
-          <span>Crafted with</span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            className="w-4 h-4 text-red-500 animate-[pulse_1.5s_infinite]"
-          >
-            <path
-              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 
-                     4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 
-                     14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 
-                     6.86-8.55 11.54L12 21.35z"
-            />
-          </svg>
-          <span>by</span>
+    <footer className="border-t border-white/10">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-[#a3a39e] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p>
+          {SITE_NAME} is a college project by{" "}
           <a
-            href="https://sreecharandesu.in"
+            href={AUTHOR_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline hover:text-white transition"
+            className="text-[#f2f2f0] underline decoration-white/25 underline-offset-4"
           >
-            SreeCharan Desu
+            {AUTHOR_NAME}
           </a>
-        </div>
-
-        {/* Right: Copyright */}
-        <div className="text-white/60 text-xs">
-          © {new Date().getFullYear()} VisionixAI. All rights reserved.
+          .
+        </p>
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
+          <Link href="/docs" className="hover:text-[#f2f2f0]">
+            Docs
+          </Link>
+          <a
+            href={PRODUCT_REPO}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#f2f2f0]"
+          >
+            CLI repo
+          </a>
+          <a
+            href={SITE_REPO}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#f2f2f0]"
+          >
+            Site repo
+          </a>
         </div>
       </div>
     </footer>

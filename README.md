@@ -1,6 +1,8 @@
 # visionix-ai
 
-Landing page and docs for Visionix, a concept for zone-based presence detection: split a room into grid zones, detect people per zone from a camera, and switch devices off in empty zones. The detection pipeline isn't in this repo.
+Landing page and docs for Visionix, a college project that splits a camera frame into zones and marks each zone occupied or empty. The detection pipeline lives in [VisionixAI/visionix](https://github.com/VisionixAI/visionix).
+
+Live site: [visionix.sreecharandesu.in](https://visionix.sreecharandesu.in)
 
 ## Run
 
@@ -9,13 +11,41 @@ npm install
 npm run dev
 ```
 
+Production build:
+
+```bash
+npm run build
+npm start
+```
+
+## Vercel
+
+This is a standard Next.js App Router project. No `vercel.json` is required.
+
+| Setting | Value |
+| --- | --- |
+| Framework | Next.js |
+| Install command | `npm install` |
+| Build command | `npm run build` |
+| Output | Next.js default |
+| Node.js | 20.9 or newer |
+
+### Environment variables
+
+None are required to build or run the site.
+
+| Name | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | No | Public origin for metadata, Open Graph, sitemap, and robots. Defaults to `https://visionix.sreecharandesu.in`. |
+
+Do not commit `.env` files. Copy `.env.example` if you need a local override.
+
 ## Layout
 
-- `app/` — Next.js pages and global styles
-- `components/` — landing page UI
-- `lib/` — documentation markdown
+- `app/` — pages, error and not-found views, sitemap
+- `components/` — landing, docs, and diagram UI
+- `lib/` — site constants and documentation markdown
 - `public/` — images and favicons
-- `next.config.ts`, `postcss.config.mjs`, `tsconfig.json` — project config
 
 ## License
 

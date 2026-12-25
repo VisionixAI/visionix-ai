@@ -1,15 +1,161 @@
 @import "tailwindcss";
+@import "highlight.js/styles/github-dark.css";
 
-html, body {
-  overflow-x: hidden;
-  max-width: 100%;
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-bg: #0b0b0b;
+  --color-surface: #141414;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-fg: #f2f2f0;
+  --color-muted: #a3a39e;
+  --color-on: #d8d4c8;
 }
 
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
 
-html{
+html {
   scroll-behavior: smooth;
 }
 
-::-webkit-scrollbar{
-  display: none;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid #f2f2f0;
+  outline-offset: 3px;
+}
+
+.docs-prose {
+  color: #d4d4d0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.docs-prose h1,
+.docs-prose h2,
+.docs-prose h3,
+.docs-prose h4 {
+  color: #f2f2f0;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+.docs-prose h1 {
+  font-size: 2rem;
+  margin: 0 0 1.25rem;
+}
+
+.docs-prose h2 {
+  font-size: 1.35rem;
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.docs-prose h3 {
+  font-size: 1.1rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.docs-prose p,
+.docs-prose ul,
+.docs-prose ol {
+  margin: 0 0 1rem;
+}
+
+.docs-prose ul,
+.docs-prose ol {
+  padding-left: 1.2rem;
+}
+
+.docs-prose ul {
+  list-style: disc;
+}
+
+.docs-prose ol {
+  list-style: decimal;
+}
+
+.docs-prose li + li {
+  margin-top: 0.35rem;
+}
+
+.docs-prose a {
+  color: #f2f2f0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.docs-prose code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.88em;
+}
+
+.docs-prose :not(pre) > code {
+  background: #1a1a1a;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+.docs-prose pre {
+  margin: 0 0 1.25rem;
+  overflow-x: auto;
+  background: #111;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.docs-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+}
+
+.docs-prose th,
+.docs-prose td {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.docs-prose th {
+  color: #f2f2f0;
+  font-weight: 560;
+}
+
+.docs-prose hr {
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+  margin: 2rem 0;
+}
+
+.hljs {
+  background: transparent !important;
+  padding: 0 !important;
 }
