@@ -1,63 +1,89 @@
 "use client";
 
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { GithubIcon } from "lucide-react";
+import { useState } from "react";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+import { PRODUCT_REPO, SITE_NAME } from "@/lib/site";
 
-export default function Navbar({ scrollTo, scrollToTop }: any) {
+const links = [
+  { href: "/#demo", label: "Demo" },
+  { href: "/#install", label: "Install" },
+  { href: "/docs", label: "Docs" },
+];
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/60 backdrop-blur-lg border-b border-white/15 shadow-[0_2px_10px_rgba(255,255,255,0.1)]">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-8 py-5">
-        {/* Logo + Title */}
-        <motion.button
-          onClick={scrollToTop}
-          className="flex items-center space-x-3 focus:outline-none"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0b0b0b]/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+        <Link
+          href="/"
+          className="text-[15px] font-medium tracking-tight text-[#f2f2f0]"
         >
-          <div className="relative h-10 w-10 cursor-pointer">
-            <Image
-              src="/favicon.ico"
-              alt="VisionixAI Logo"
-              fill
-              className="object-contain filter brightness-125"
-            />
-          </div>
-          <span className="text-xl font-bold tracking-wider cursor-pointer text-white">
-            VisionixAI
-          </span>
-        </motion.button>
+          {SITE_NAME}
+        </Link>
 
-        {/* Nav Links + GitHub Icon */}
-        <div className="flex items-center space-x-8">
-          <motion.button
-            onClick={() => scrollTo("demo")}
-            className="text-lg font-medium text-white/70 hover:text-white transition-all duration-300"
-            whileHover={{ scale: 1.05, color: "#FFFFFF" }}
-          >
-            Demo
-          </motion.button>
-          <motion.button
-            onClick={() => scrollTo("docs")}
-            className="text-lg font-medium text-white/70 hover:text-white transition-all duration-300 cursor-pointer"
-            whileHover={{ scale: 1.05, color: "#FFFFFF" }}
-          >
-            Docs
-          </motion.button>
-          <motion.a
-            href="https://github.com/visionixAI"
+        <nav className="hidden items-center gap-7 text-sm text-[#a3a39e] md:flex">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="transition-colors hover:text-[#f2f2f0]"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <a
+            href={PRODUCT_REPO}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 transition-all duration-300"
-            whileHover={{
-              scale: 1.05,
-              boxShadow: "0 0 10px rgba(255,255,255,0.3)",
-            }}
+            className="text-[#f2f2f0] underline decoration-white/25 underline-offset-4 hover:decoration-white"
           >
-            <GithubIcon className="h-6 w-6 text-white" />
-          </motion.a>
-        </div>
+            GitHub
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 text-[#f2f2f0] md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <X size={18} /> : <Menu size={18} />}
+        </button>
       </div>
-    </nav>
+
+      {open ? (
+        <nav
+          id="mobile-nav"
+          className="border-t border-white/10 px-4 py-4 md:hidden"
+        >
+          <div className="flex flex-col gap-3 text-sm">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="py-1 text-[#d4d4d0]"
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <a
+              href={PRODUCT_REPO}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-1 text-[#d4d4d0]"
+              onClick={() => setOpen(false)}
+            >
+              GitHub
+            </a>
+          </div>
+        </nav>
+      ) : null}
+    </header>
   );
 }

@@ -1,136 +1,117 @@
-/**
- * markdownContent utility.
- */
 export const markdownContent = `
-# VisionixAI Technical Documentation
+# Visionix notes
 
-This document offers an in-depth technical exploration of **VisionixAI**, a sophisticated command-line tool engineered for **real-time pose detection** and **zone-based activity analysis** from video streams, tailored for applications such as **security monitoring**, **retail analytics**, and **interactive installations**.
+Visionix reads a video, splits each frame into a grid, and reports which zones contain a person. The CLI prints an on or off signal per zone. It does not control lights, fans, or other hardware.
 
----
+These notes describe the college project as it actually runs.
 
-## 1. System Overview
+## What it does
 
-**VisionixAI** seamlessly integrates a **Node.js Command Line Interface (CLI)** with a **Python-based machine learning core** to process video streams, detect human poses, and monitor activity within predefined grid zones. Its robust design ensures scalability and ease of use for diverse real-world applications.
+- Takes a video file path from the \`visionix\` CLI
+- Detects pose landmarks with MediaPipe
+- Maps those landmarks onto a 3×3 grid
+- Marks a zone on while it has been seen recently
+- Marks a zone off after a timeout with no sighting
 
-### Core Features
-- **CLI-Driven Operation**: Execute analysis and setup with the intuitive \`visionix\` command, ideal for scripting and automation.
-- **Automated Environment Setup**: Run \`visionix setup-ml\` once to configure a Python virtual environment and install all dependencies effortlessly.
-- **Pose Detection**: Harnesses **Google's MediaPipe** to track **33 body landmarks** with high precision in real-time.
-- **Grid-Based Zone Tracking**: Divides video frames into a customizable grid (e.g., 3x3) to monitor human presence in specific zones.
-- **Real-Time Activity Triggering**: Dynamically reports zone status as **ON** (active) or **OFF** (inactive) based on a user-defined timeout, enabling event-driven workflows.
-- **Visual Feedback**: Overlays the video with a grid, highlights detected pose landmarks, and provides real-time console output for zone status.
+The landing page demo is a sample of that grid. It is not a live camera feed.
 
-### Technology Stack
-- **CLI & Orchestration**: *Node.js* with \`child_process\` for robust process management.
-- **ML & Video Processing**: *Python 3* for high-performance computation.
-- **Computer Vision**: *OpenCV* (\`cv2\`) for frame processing.
-- **Pose Estimation**: *MediaPipe* for accurate landmark detection.
+## Requirements
 
----
+- Node.js 18 or newer
+- Python 3.7 or newer, with pip
+- A video file OpenCV can open, such as H.264 MP4
 
-## 2. System Architecture
+The package is not on npm. Install from the repository.
 
-VisionixAI is built on two core components: the **Node.js CLI Layer** and the **Python ML Core**. The CLI provides a user-friendly interface and manages processes, while the Python core handles intensive video processing and machine learning tasks.
+## Setup
 
-- **Node.js CLI Layer (\`cli/\`)**: Parses commands, validates inputs (e.g., file paths), and orchestrates Python script execution.
-- **Python ML Core (\`ml-core/\`)**: Executes video analysis, pose detection, zone tracking, and generates output.
+\`\`\`bash
+git clone https://github.com/VisionixAI/visionix.git
+cd visionix/cli
+npm install
+\`\`\`
 
-### High-Level Interaction
-1. **User Terminal**: Initiates analysis with \`visionix analyze video.mp4\`.
-2. **Node.js CLI Layer**:
-   - \`visionix.js\` interprets the command and video path.
-   - Spawns \`start.py\`, passing the video path.
-3. **Python ML Core**:
-   - \`start.py\` invokes \`app.py: run_stream\`.
-   - Processes frames using **OpenCV** and **MediaPipe**.
-   - Outputs pose data and zone status to \`stdout\`.
-4. Results are displayed in the user terminal.
+\`npm install\` creates a virtualenv at \`~/.visionix-venv\` and installs the Python packages listed in \`cli/ml-core/requirements.txt\`. That step can take a few minutes. Logs go to \`~/visionix_postinstall.log\`.
 
-### Component Breakdown
-| **File Path**                     | **Language** | **Role**                                                                 |
-|-----------------------------------|--------------|-------------------------------------------------------------------------|
-| \`cli/bin/visionix.js\`             | JavaScript   | **Main CLI Entry Point**: Handles \`analyze\` and \`setup-ml\` commands.     |
-| \`cli/bin/scripts/setup-ml.js\`     | JavaScript   | **ML Environment Setup**: Configures virtual environment and dependencies. |
-| \`cli/lib/runner.js\`               | JavaScript   | Utility for spawning Python processes with resolved paths.               |
-| \`cli/ml-core/start.py\`            | Python       | **Bootstrapper**: Receives video path and triggers core ML script.       |
-| \`cli/ml-core/app.py\`              | Python       | **Core ML Logic**: Manages video reading, pose detection, and output.    |
+To skip Python setup:
 
----
+\`\`\`bash
+npm install --ignore-scripts
+\`\`\`
 
-## 3. Execution Workflows
+Install the Python packages later with:
 
-### Workflow 1: First-Time Environment Setup
-A one-time setup ensures the Python environment is ready for analysis.
+\`\`\`bash
+pip3 install -r cli/ml-core/requirements.txt
+\`\`\`
 
-#### Steps
-1. User executes \`visionix setup-ml\`.
-2. \`visionix.js\` delegates to \`setup-ml.js\`.
-3. \`setup-ml.js\` creates a virtual environment and installs dependencies via \`pip\`.
-4. Terminal displays real-time setup progress.
+or:
 
-### Workflow 2: Running a Video Analysis
-1. **User**: Initiates \`visionix analyze ./path/to/video.mp4\`.
-2. **CLI**:
-   - Validates the \`analyze\` command and video file existence.
-   - Spawns \`start.py\` with the video path.
-3. **Python**:
-   - Receives video path via \`sys.argv\`.
-   - Calls \`app.py: run_stream\`.
-4. **Core**:
-   - Loads video using **OpenCV**.
-   - For each frame:
-     - Detects poses with **MediaPipe**.
-     - Identifies active zones.
-     - Updates \`zone_last_seen\` timestamps.
-     - Evaluates inactive zones.
-     - Outputs **ON/OFF** status to the terminal.
-5. Process terminates upon video completion.
+\`\`\`bash
+node bin/visionix.js setup-ml
+\`\`\`
 
----
+## Commands
 
-## 4. ML Core Deep Dive (\`app.py\`)
+Show help:
 
-### Configuration Parameters
-- **Grid Size**: Fully configurable (e.g., \`GRID_ROWS = 5\`, \`GRID_COLS = 5\`).
-- **Timeout**: \`UNSEEN_TIMEOUT = 2\` seconds to mark zones as inactive.
+\`\`\`bash
+node bin/visionix.js --help
+\`\`\`
 
-### Pose Detection & Zone Mapping
-- Frames are converted to RGB using **OpenCV**.
-- **MediaPipe** processes frames to detect **33 body landmarks**.
-- Landmarks are mapped to grid zones to track activity.
+Analyze a video:
 
-### State Logic
-- **Inactive**: No landmarks detected in a zone.
-- **Active**: Landmarks present in a zone.
-- **Timeout**: Zones revert to inactive after \`UNSEEN_TIMEOUT\` seconds without activity.
-- **Output**: Displays zone status (e.g., \`Zone {i}-{j} active → Trigger: ON\` or \`Zone {i}-{j} inactive for {elapsed}s → Trigger: OFF\`).
+\`\`\`bash
+node bin/visionix.js analyze path/to/video.mp4
+\`\`\`
 
-### Headless Mode (Optional)
-- Disable GUI window output (e.g., \`cv2.imshow\`) for headless environments, optimizing resource usage.
+If the CLI is linked with \`npm link\`, the same commands work as \`visionix\`.
 
----
+## Pipeline
 
-## 5. CLI and Process Management
+1. The Node CLI checks that the video path exists.
+2. It starts the Python entry point and streams stdout to the terminal.
+3. Python opens the file with OpenCV.
+4. Each frame is converted to RGB and passed to MediaPipe pose.
+5. Landmarks are mapped to grid cells.
+6. Each cell keeps a last-seen time. After the timeout, the cell is treated as empty.
 
-### CLI Entry Point: \`visionix.js\`
-- Ensures \`start.py\` and input video file exist, exiting with an error if either is missing.
+\`\`\`mermaid
+flowchart LR
+  A[Video file] --> B[CLI]
+  B --> C[OpenCV frames]
+  C --> D[MediaPipe pose]
+  D --> E[3x3 zones]
+  E --> F[On or off per zone]
+\`\`\`
 
-### Process Spawning
-- Employs \`-u\` flag for unbuffered Python output.
-- Streams output to the terminal using \`{ stdio: 'inherit' }\` for real-time feedback.
+## Zone states
 
----
+| State | Meaning |
+| --- | --- |
+| On | Landmarks were seen in the zone within the timeout |
+| Off | No landmarks in the zone for longer than the timeout |
 
-## 6. Troubleshooting
+The timeout exists so a brief miss does not flicker the zone off. It is a hold, not a second detector.
 
-| **Issue**                       | **Cause**                          | **Solution**                                      |
-|---------------------------------|------------------------------------|--------------------------------------------------|
-| \`start.py not found\`            | File misplaced or path incorrect   | Verify \`start.py\` is in \`ml-core/\`.              |
-| \`Input video not found\`         | Invalid video path                 | Use a valid relative or absolute path.           |
-| \`ModuleNotFoundError: cv2\`      | Python environment not configured   | Execute \`visionix setup-ml\`.                     |
-| \`Cannot open video\`             | Incompatible video format           | Convert video to a supported format (e.g., H.264). |
+## Limits
 
----
+- One camera, one frame, a fixed grid
+- Occupancy follows pose landmarks, so a person who is mostly out of frame can drop a zone
+- No identity, counting, or tracking across cameras
+- No device control
 
-This enriched documentation delivers a comprehensive guide to **VisionixAI**, detailing its architecture, workflows, and troubleshooting for optimal performance.
+## Troubleshooting
+
+| What you see | Likely cause | What to try |
+| --- | --- | --- |
+| Input video not found | The path is wrong | Pass a relative or absolute path that exists |
+| Cannot open video | The file is not a format OpenCV can read | Convert to H.264 MP4 |
+| \`ModuleNotFoundError\` for \`cv2\` | The Python env was not installed | Run setup again, or install \`cli/ml-core/requirements.txt\` |
+| Analysis starts, then exits | Python failed after launch | Read the traceback in the terminal and \`~/visionix_postinstall.log\` |
+
+## Repositories
+
+- Product code: [VisionixAI/visionix](https://github.com/VisionixAI/visionix)
+- This site: [VisionixAI/visionix-ai](https://github.com/VisionixAI/visionix-ai)
 `;
