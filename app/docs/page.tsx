@@ -1,20 +1,28 @@
-'use client';
+"use client";
 
-import { useEffect, useState, useRef } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import rehypeRaw from 'rehype-raw';
-import rehypeHighlight from 'rehype-highlight';
-import mermaid from 'mermaid';
-import { X, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
-import { saveAs } from 'file-saver';
+import { useEffect, useState, useRef } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import rehypeRaw from "rehype-raw";
+import rehypeHighlight from "rehype-highlight";
+import mermaid from "mermaid";
+import { X, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
+import { saveAs } from "file-saver";
 
-const MermaidDialog = ({ chart, isOpen, onClose }: { chart: string; isOpen: boolean; onClose: () => void }) => {
+const MermaidDialog = ({
+  chart,
+  isOpen,
+  onClose,
+}: {
+  chart: string;
+  isOpen: boolean;
+  onClose: () => void;
+}) => {
   const [zoom, setZoom] = useState(1);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
-  const [svg, setSvg] = useState('');
+  const [svg, setSvg] = useState("");
   const mermaidRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -23,7 +31,7 @@ const MermaidDialog = ({ chart, isOpen, onClose }: { chart: string; isOpen: bool
         .render(`mermaid-diagram-${Date.now()}`, chart)
         .then(({ svg: renderedSvg }) => setSvg(renderedSvg))
         .catch((error) => {
-          console.error('Mermaid rendering failed:', error);
+          console.error("Mermaid rendering failed:", error);
           setSvg('<p class="text-red-500">Error rendering diagram</p>');
         });
     }
@@ -33,35 +41,35 @@ const MermaidDialog = ({ chart, isOpen, onClose }: { chart: string; isOpen: bool
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
       switch (e.key) {
-        case '+':
-        case '=':
+        case "+":
+        case "=":
           handleZoomIn();
           break;
-        case '-':
+        case "-":
           handleZoomOut();
           break;
-        case 'r':
+        case "r":
           handleReset();
           break;
-        case 'Escape':
+        case "Escape":
           onClose();
           break;
-        case 'ArrowUp':
+        case "ArrowUp":
           setPosition((prev) => ({ ...prev, y: prev.y + 10 }));
           break;
-        case 'ArrowDown':
+        case "ArrowDown":
           setPosition((prev) => ({ ...prev, y: prev.y - 10 }));
           break;
-        case 'ArrowLeft':
+        case "ArrowLeft":
           setPosition((prev) => ({ ...prev, x: prev.x + 10 }));
           break;
-        case 'ArrowRight':
+        case "ArrowRight":
           setPosition((prev) => ({ ...prev, x: prev.x - 10 }));
           break;
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
   const handleZoomIn = () => setZoom((prev) => Math.min(prev * 1.2, 3));
@@ -84,8 +92,8 @@ const MermaidDialog = ({ chart, isOpen, onClose }: { chart: string; isOpen: bool
   };
   const handleMouseUp = () => setIsDragging(false);
   const handleDownload = () => {
-    const svgBlob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
-    saveAs(svgBlob, 'mermaid-diagram.svg');
+    const svgBlob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    saveAs(svgBlob, "mermaid-diagram.svg");
   };
 
   if (!isOpen) return null;
@@ -105,7 +113,9 @@ const MermaidDialog = ({ chart, isOpen, onClose }: { chart: string; isOpen: bool
                 Zoom Out
               </span>
             </button>
-            <span className="text-gray-400 text-sm min-w-[60px] text-center">{Math.round(zoom * 100)}%</span>
+            <span className="text-gray-400 text-sm min-w-[60px] text-center">
+              {Math.round(zoom * 100)}%
+            </span>
             <button
               onClick={handleZoomIn}
               className="p-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded transition-colors relative group"
@@ -128,7 +138,13 @@ const MermaidDialog = ({ chart, isOpen, onClose }: { chart: string; isOpen: bool
               onClick={handleDownload}
               className="p-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded transition-colors relative group"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+              >
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
@@ -159,12 +175,16 @@ const MermaidDialog = ({ chart, isOpen, onClose }: { chart: string; isOpen: bool
             className="p-8 transition-transform duration-200 select-none w-full h-full flex items-center justify-center"
             style={{
               transform: `translate(${position.x}px, ${position.y}px) scale(${zoom})`,
-              transformOrigin: 'center center',
-              maxWidth: '100%',
-              maxHeight: '100%',
+              transformOrigin: "center center",
+              maxWidth: "100%",
+              maxHeight: "100%",
             }}
           >
-            <div ref={mermaidRef} dangerouslySetInnerHTML={{ __html: svg }} className="max-w-full max-h-full" />
+            <div
+              ref={mermaidRef}
+              dangerouslySetInnerHTML={{ __html: svg }}
+              className="max-w-full max-h-full"
+            />
           </div>
         </div>
       </div>
@@ -174,11 +194,11 @@ const MermaidDialog = ({ chart, isOpen, onClose }: { chart: string; isOpen: bool
 
 const Mermaid = ({ chart }: { chart: string }) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [svg, setSvg] = useState('');
+  const [svg, setSvg] = useState("");
 
   useEffect(() => {
-    if (!chart || typeof chart !== 'string') {
-      console.error('Invalid chart data:', chart);
+    if (!chart || typeof chart !== "string") {
+      console.error("Invalid chart data:", chart);
       setSvg('<p class="text-red-500">Invalid chart data</p>');
       return;
     }
@@ -186,11 +206,11 @@ const Mermaid = ({ chart }: { chart: string }) => {
     mermaid
       .render(`mermaid-diagram-${Date.now()}`, chart)
       .then(({ svg: renderedSvg }) => {
-        console.log('Mermaid render result:', renderedSvg);
+        console.log("Mermaid render result:", renderedSvg);
         setSvg(renderedSvg);
       })
       .catch((error) => {
-        console.error('Mermaid rendering failed:', error);
+        console.error("Mermaid rendering failed:", error);
         setSvg('<p class="text-red-500">Error rendering diagram</p>');
       });
   }, [chart]);
@@ -207,14 +227,20 @@ const Mermaid = ({ chart }: { chart: string }) => {
           <span className="text-white font-semibold">Click to interact</span>
         </div>
         <div dangerouslySetInnerHTML={{ __html: svg }} />
-        <div className="sr-only">Diagram description: {chart.substring(0, 100)}...</div>
+        <div className="sr-only">
+          Diagram description: {chart.substring(0, 100)}...
+        </div>
         <div className="mt-3 text-center">
           <span className="text-gray-400 text-sm group-hover:text-white transition-colors">
             Click to expand and interact
           </span>
         </div>
       </div>
-      <MermaidDialog chart={chart} isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)} />
+      <MermaidDialog
+        chart={chart}
+        isOpen={isDialogOpen}
+        onClose={() => setIsDialogOpen(false)}
+      />
     </>
   );
 };
@@ -227,7 +253,9 @@ const MarkdownRenderer = ({ content }: { content: string }) => {
         rehypePlugins={[rehypeRaw, rehypeHighlight]}
         components={{
           h1: ({ children }) => (
-            <h1 className="text-4xl font-bold text-white mb-8 pb-4 border-b-2 border-white">{children}</h1>
+            <h1 className="text-4xl font-bold text-white mb-8 pb-4 border-b-2 border-white">
+              {children}
+            </h1>
           ),
           h2: ({ children }) => (
             <h2 className="text-3xl font-semibold text-white mt-12 mb-6 pb-2 border-b border-gray-600">
@@ -235,19 +263,29 @@ const MarkdownRenderer = ({ content }: { content: string }) => {
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="text-2xl font-semibold text-white mt-10 mb-4">{children}</h3>
+            <h3 className="text-2xl font-semibold text-white mt-10 mb-4">
+              {children}
+            </h3>
           ),
           h4: ({ children }) => (
-            <h4 className="text-xl font-medium text-white mt-8 mb-3">{children}</h4>
+            <h4 className="text-xl font-medium text-white mt-8 mb-3">
+              {children}
+            </h4>
           ),
           h5: ({ children }) => (
-            <h5 className="text-lg font-medium text-white mt-6 mb-2">{children}</h5>
+            <h5 className="text-lg font-medium text-white mt-6 mb-2">
+              {children}
+            </h5>
           ),
           h6: ({ children }) => (
-            <h6 className="text-base font-medium text-white mt-4 mb-2">{children}</h6>
+            <h6 className="text-base font-medium text-white mt-4 mb-2">
+              {children}
+            </h6>
           ),
           p: ({ children }) => (
-            <p className="text-gray-300 leading-relaxed mb-4 text-base">{children}</p>
+            <p className="text-gray-300 leading-relaxed mb-4 text-base">
+              {children}
+            </p>
           ),
           a: ({ href, children }) => (
             <a
@@ -258,10 +296,14 @@ const MarkdownRenderer = ({ content }: { content: string }) => {
             </a>
           ),
           ul: ({ children }) => (
-            <ul className="list-disc list-inside mb-4 space-y-2 text-gray-300">{children}</ul>
+            <ul className="list-disc list-inside mb-4 space-y-2 text-gray-300">
+              {children}
+            </ul>
           ),
           ol: ({ children }) => (
-            <ol className="list-decimal list-inside mb-4 space-y-2 text-gray-300">{children}</ol>
+            <ol className="list-decimal list-inside mb-4 space-y-2 text-gray-300">
+              {children}
+            </ol>
           ),
           li: ({ children }) => <li className="leading-relaxed">{children}</li>,
           blockquote: ({ children }) => (
@@ -271,11 +313,17 @@ const MarkdownRenderer = ({ content }: { content: string }) => {
           ),
           table: ({ children }) => (
             <div className="overflow-x-auto my-6">
-              <table className="min-w-full border border-gray-700">{children}</table>
+              <table className="min-w-full border border-gray-700">
+                {children}
+              </table>
             </div>
           ),
-          thead: ({ children }) => <thead className="bg-black text-white">{children}</thead>,
-          tbody: ({ children }) => <tbody className="bg-black">{children}</tbody>,
+          thead: ({ children }) => (
+            <thead className="bg-black text-white">{children}</thead>
+          ),
+          tbody: ({ children }) => (
+            <tbody className="bg-black">{children}</tbody>
+          ),
           th: ({ children }) => (
             <th className="px-4 py-3 text-left font-semibold border-r border-gray-400 last:border-r-0">
               {children}
@@ -287,18 +335,31 @@ const MarkdownRenderer = ({ content }: { content: string }) => {
             </td>
           ),
           hr: () => <hr className="my-8 border-0 h-px bg-black" />,
-          strong: ({ children }) => <strong className="font-bold text-white">{children}</strong>,
-          em: ({ children }) => <em className="italic text-gray-300">{children}</em>,
+          strong: ({ children }) => (
+            <strong className="font-bold text-white">{children}</strong>
+          ),
+          em: ({ children }) => (
+            <em className="italic text-gray-300">{children}</em>
+          ),
           code({ node, className, children, ...props }) {
-            const match = /language-(\w+)/.exec(className || '');
+            const match = /language-(\w+)/.exec(className || "");
 
             // Use children for raw content
-            let codeContent = Array.isArray(children) ? children.join('') : String(children);
+            let codeContent = Array.isArray(children)
+              ? children.join("")
+              : String(children);
             codeContent = codeContent.trim();
 
-            console.log('Code block node:', node, 'Children:', children, 'Processed content:', codeContent);
+            console.log(
+              "Code block node:",
+              node,
+              "Children:",
+              children,
+              "Processed content:",
+              codeContent,
+            );
 
-            if (match?.[1] === 'mermaid') {
+            if (match?.[1] === "mermaid") {
               return <Mermaid chart={codeContent} />;
             }
 
@@ -316,7 +377,10 @@ const MarkdownRenderer = ({ content }: { content: string }) => {
                   {match[1]}
                 </div>
                 <pre className="bg-black text-gray-200 p-4 rounded-b-lg border border-gray-700 border-t-0 overflow-x-auto">
-                  <code className={`language-${match[1]} font-mono text-sm leading-relaxed`} {...props}>
+                  <code
+                    className={`language-${match[1]} font-mono text-sm leading-relaxed`}
+                    {...props}
+                  >
                     {codeContent}
                   </code>
                 </pre>
@@ -332,43 +396,44 @@ const MarkdownRenderer = ({ content }: { content: string }) => {
 };
 
 const DocsPage = () => {
-  const [markdownContent, setMarkdownContent] = useState('');
+  const [markdownContent, setMarkdownContent] = useState("");
 
-
-// Centralized Mermaid initialization
-useEffect(() => {
-  mermaid.initialize({
-    startOnLoad: false,
-    theme: 'dark',
-    themeVariables: {
-      background: '#000000',
-      mainBkg: '#2c2c2c',
-      secondBkg: '#3a3a3a',
-      tertiaryColor: '#444444',
-      primaryColor: '#5a5a5a',
-      primaryBorderColor: '#aaaaaa',
-      lineColor: '#e0e0e0',
-      primaryTextColor: '#ffffff',
-      secondaryTextColor: '#e0e0e0',
-      noteBkgColor: '#222222',
-      noteTextColor: '#ffffff',
-      edgeLabelBackground: '#111111',
-    },
-    themeCSS: `
+  // Centralized Mermaid initialization
+  useEffect(() => {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "dark",
+      themeVariables: {
+        background: "#000000",
+        mainBkg: "#2c2c2c",
+        secondBkg: "#3a3a3a",
+        tertiaryColor: "#444444",
+        primaryColor: "#5a5a5a",
+        primaryBorderColor: "#aaaaaa",
+        lineColor: "#e0e0e0",
+        primaryTextColor: "#ffffff",
+        secondaryTextColor: "#e0e0e0",
+        noteBkgColor: "#222222",
+        noteTextColor: "#ffffff",
+        edgeLabelBackground: "#111111",
+      },
+      themeCSS: `
       .node rect, .node circle, .node polygon { fill: #2c2c2c !important; stroke: #aaaaaa !important; }
       .edgePath path { stroke: #e0e0e0 !important; }
     `,
-  });
-}, []);
+    });
+  }, []);
   useEffect(() => {
     try {
-      import('../../lib/markDown').then((mod) => {
-        if (mod.markdownContent) {
-          setMarkdownContent(mod.markdownContent);
-        }
-      }).catch(() => {
-        // Keep default content if import fails
-      });
+      import("../../lib/markDown")
+        .then((mod) => {
+          if (mod.markdownContent) {
+            setMarkdownContent(mod.markdownContent);
+          }
+        })
+        .catch(() => {
+          // Keep default content if import fails
+        });
     } catch (error) {
       // Keep default content if import fails
     }

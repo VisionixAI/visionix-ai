@@ -1,11 +1,10 @@
-
 "use client";
 
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { GithubIcon } from "lucide-react";
 
-export default function Navbar({ scrollTo, scrollToTop }:any) {
+export default function Navbar({ scrollTo, scrollToTop }: any) {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-black/60 backdrop-blur-lg border-b border-white/15 shadow-[0_2px_10px_rgba(255,255,255,0.1)]">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-8 py-5">
@@ -50,7 +49,10 @@ export default function Navbar({ scrollTo, scrollToTop }:any) {
             target="_blank"
             rel="noopener noreferrer"
             className="p-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 transition-all duration-300"
-            whileHover={{ scale: 1.05, boxShadow: "0 0 10px rgba(255,255,255,0.3)" }}
+            whileHover={{
+              scale: 1.05,
+              boxShadow: "0 0 10px rgba(255,255,255,0.3)",
+            }}
           >
             <GithubIcon className="h-6 w-6 text-white" />
           </motion.a>
