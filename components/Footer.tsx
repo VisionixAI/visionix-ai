@@ -1,4 +1,3 @@
-
 export default function Footer() {
   return (
     <footer className="border-t border-white/20 bg-black/50 backdrop-blur-md py-4">
@@ -12,10 +11,12 @@ export default function Footer() {
             fill="currentColor"
             className="w-4 h-4 text-red-500 animate-[pulse_1.5s_infinite]"
           >
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 
                      4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 
                      14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 
-                     6.86-8.55 11.54L12 21.35z" />
+                     6.86-8.55 11.54L12 21.35z"
+            />
           </svg>
           <span>by</span>
           <a

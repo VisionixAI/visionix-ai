@@ -1,8 +1,7 @@
-
 import { motion } from "framer-motion";
 import { Zap } from "lucide-react";
 
-export default function GridDemo({ currentGrid }:any) {
+export default function GridDemo({ currentGrid }: any) {
   const active = [8, 13, 18][currentGrid];
   return (
     <div className="grid grid-cols-5 gap-2">

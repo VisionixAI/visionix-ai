@@ -1,6 +1,4 @@
-
 "use client";
-
 
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -8,10 +6,9 @@ import DemoSection from "@/components/DemoSection";
 import Footer from "@/components/Footer";
 import DocsPage from "./docs/page";
 
-
 export default function VisionixAI() {
   // Smooth scroll helpers
-  const scrollTo = (id:any) => {
+  const scrollTo = (id: any) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };

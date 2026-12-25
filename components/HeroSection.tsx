@@ -1,8 +1,7 @@
-
 import { motion } from "framer-motion";
 import { Terminal, Eye, Zap, Shield } from "lucide-react";
 
-export default function HeroSection({ scrollTo }:any) {
+export default function HeroSection({ scrollTo }: any) {
   return (
     <section className="relative pt-48 pb-32 px-4 sm:px-8 text-center overflow-hidden bg-black">
       {/* Animated background grid */}
@@ -49,7 +48,10 @@ export default function HeroSection({ scrollTo }:any) {
         {/* Premium badge */}
         <motion.div
           className="mb-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-gradient-to-r from-white/10 to-gray-800/10 px-6 py-3"
-          whileHover={{ scale: 1.02, boxShadow: "0 0 15px rgba(255,255,255,0.3)" }}
+          whileHover={{
+            scale: 1.02,
+            boxShadow: "0 0 15px rgba(255,255,255,0.3)",
+          }}
         >
           <Eye className="h-4 w-4 text-white/70" />
           <span className="text-sm font-medium text-white/80 tracking-wide">
@@ -70,9 +72,12 @@ export default function HeroSection({ scrollTo }:any) {
 
         {/* Enhanced description */}
         <p className="mx-auto mb-14 max-w-4xl text-xl sm:text-2xl md:text-3xl text-white/80 leading-relaxed font-light">
-          Transform any space into a smart environment with VisionixAI's advanced computer vision.{" "}
-          <span className="text-white font-medium">Zero hardware installation</span> required—just
-          pure AI-driven presence detection and automation.
+          Transform any space into a smart environment with VisionixAI's
+          advanced computer vision.{" "}
+          <span className="text-white font-medium">
+            Zero hardware installation
+          </span>{" "}
+          required—just pure AI-driven presence detection and automation.
         </p>
 
         {/* Feature highlights */}

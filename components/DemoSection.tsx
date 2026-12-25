@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle } from "lucide-react";
@@ -72,8 +71,8 @@ export default function DemoSection() {
           <h3 className="text-2xl font-semibold">Automate with Insight</h3>
           <p className="text-white/70 leading-relaxed">
             VisionixAI transforms any camera into a smart sensor. Define zones
-            within a room, and let our AI trigger actions based on who is
-            where, and when.
+            within a room, and let our AI trigger actions based on who is where,
+            and when.
           </p>
 
           <div className="grid grid-cols-2 gap-4">
@@ -99,9 +98,7 @@ export default function DemoSection() {
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <h4 className="mb-4 text-lg font-semibold">
-            Live Automation Demo
-          </h4>
+          <h4 className="mb-4 text-lg font-semibold">Live Automation Demo</h4>
           <GridDemo currentGrid={currentGrid} />
           <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-white/60">
             <span>Triggered Responses</span>
